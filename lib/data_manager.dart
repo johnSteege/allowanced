@@ -11,6 +11,7 @@ class AllowanceDataManager {
       _jars.add((id: '3f4g5h6lc', name: 'Test C', balance: 3));
       _jars.add((id: '3f4g5h6md', name: 'Test D', balance: -53));
       _jars.add((id: '3f4g5h6ne', name: 'Test E', balance: 0));
+      _jars.add((id: '3f4g5h6nf', name: 'Test F', balance: 0));
     }
 
     return _jars;
