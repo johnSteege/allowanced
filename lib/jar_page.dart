@@ -14,12 +14,30 @@ class JarPage extends StatelessWidget {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text('Allowanced Jars'),
       ),
-      body: ListView.builder(
-        itemCount: jars.length,
-        prototypeItem: ListTile(title: Text(jars.first.name)),
-        itemBuilder: (context, index) {
-          return ListTile(title: Text(jars[index].name));
-        },
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 512),
+          child: ListView.builder(
+            itemCount: jars.length,
+            itemBuilder: (context, index) {
+              Jar jar = jars[index];
+              return Card(
+                clipBehavior: Clip.hardEdge,
+                child: InkWell(
+                  child: ListTile(
+                    title: Text(jar.name),
+                    trailing: Text('\$${jar.balance}'),
+                  ),
+                  onTap: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('Clicked ${jar.name}')),
+                    );
+                  },
+                ),
+              );
+            },
+          ),
+        ),
       ),
     );
   }
