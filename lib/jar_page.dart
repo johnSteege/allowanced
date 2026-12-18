@@ -1,5 +1,6 @@
 import 'package:allowanced/data_defs.dart';
 import 'package:allowanced/data_manager.dart';
+import 'package:allowanced/dollar_amount_text.dart';
 import 'package:material_ui/material_ui.dart';
 
 class JarPage extends StatelessWidget {
@@ -26,7 +27,10 @@ class JarPage extends StatelessWidget {
                 child: InkWell(
                   child: ListTile(
                     title: Text(jar.name),
-                    trailing: Text('\$${jar.balance}'),
+                    trailing: DollarAmountText(
+                      jar.balance,
+                      style: TextStyle(fontSize: 16),
+                    ),
                   ),
                   onTap: () {
                     ScaffoldMessenger.of(context).showSnackBar(
