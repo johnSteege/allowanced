@@ -1,6 +1,7 @@
 import 'package:allowanced/data_defs.dart';
 import 'package:allowanced/data_manager.dart';
 import 'package:allowanced/dollar_amount_text.dart';
+import 'package:allowanced/transaction_importer.dart';
 import 'package:material_ui/material_ui.dart';
 
 class JarPage extends StatelessWidget {
@@ -9,6 +10,7 @@ class JarPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     List<Jar> jars = AllowanceDataManager.getJars();
+    List<Transaction> csvt = AllowanceDataManager.getTransactions();
 
     return Scaffold(
       appBar: AppBar(

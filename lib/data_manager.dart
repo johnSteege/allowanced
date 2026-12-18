@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:allowanced/transaction_importer.dart';
 import 'package:uuid/uuid.dart';
 import 'package:allowanced/data_defs.dart';
 
@@ -41,6 +42,11 @@ class AllowanceDataManager {
         amount: -12,
       ));
     }
+
+    print('a');
+    loadTransactionsFromAsset('data/database.csv').then((value) {
+      print('length = ${value.length}');
+    });
 
     return _transactions;
   }
