@@ -1,4 +1,6 @@
+import 'package:allowanced/data_manager.dart';
 import 'package:allowanced/jar_page.dart';
+import 'package:allowanced/transaction_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -10,10 +12,16 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AllowanceDataManager.loadData();
+
     return MaterialApp(
       title: 'Allowanced',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.teal)),
       home: const JarPage(),
+      routes: <String, WidgetBuilder>{
+        '/jars': (BuildContext context) => const JarPage(),
+        '/transactions': (BuildContext context) => const TransactionPage(),
+      },
     );
   }
 }

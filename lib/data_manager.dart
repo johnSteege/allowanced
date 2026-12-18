@@ -9,16 +9,24 @@ class AllowanceDataManager {
   static final Random _random = Random();
   static final List<Jar> _jars = List.empty(growable: true);
   static final List<Transaction> _transactions = List.empty(growable: true);
+  static final List<CSVTransaction> _csvts = List.empty(growable: true);
+
+  static void loadData() {
+    getJars();
+
+    loadTransactionsFromAsset('data/database.csv').then((value) {
+      _csvts.clear();
+      _csvts.addAll(value);
+    });
+  }
 
   static List<Jar> getJars() {
     if (_jars.isEmpty) {
-
-      _jars.add((id: '3f4g5h6ja', name: 'Test A', balance: 999));
-      _jars.add((id: '3f4g5h6kb', name: 'Test B', balance: 856));
-      _jars.add((id: '3f4g5h6lc', name: 'Test C', balance: 3));
-      _jars.add((id: '3f4g5h6md', name: 'Test D', balance: -53));
-      _jars.add((id: '3f4g5h6ne', name: 'Test E', balance: 0));
-      _jars.add((id: '3f4g5h6nf', name: 'Test F', balance: 0));
+      _jars.add((id: '3f4g5h6ja', name: 'Aisha', balance: 999));
+      _jars.add((id: '3f4g5h6kb', name: 'John', balance: 856));
+      _jars.add((id: '3f4g5h6lc', name: 'Isaac', balance: 3));
+      _jars.add((id: '3f4g5h6md', name: 'Sarina', balance: -53));
+      _jars.add((id: '3f4g5h6ne', name: 'Paxton', balance: 0));
 
       for (var i = 0; i < 10; i++) {
         int idx = 7 + i;
@@ -33,21 +41,16 @@ class AllowanceDataManager {
     return _jars;
   }
 
-  static List<Transaction> getTransactions() {
-    if (_transactions.isEmpty) {
-      _transactions.add((
-        id: '434jf43k',
-        jarId: '3f4g5h6j',
-        description: 'Test Transaction',
-        amount: -12,
-      ));
-    }
+  static List<CSVTransaction> getTransactions() {
+    // if (_transactions.isEmpty) {
+    //   _transactions.add((
+    //     id: '434jf43k',
+    //     jarId: '3f4g5h6j',
+    //     description: 'Test Transaction',
+    //     amount: -12,
+    //   ));
+    // }
 
-    print('a');
-    loadTransactionsFromAsset('data/database.csv').then((value) {
-      print('length = ${value.length}');
-    });
-
-    return _transactions;
+    return _csvts;
   }
 }

@@ -9,7 +9,7 @@ class CSVTransaction {
   final String category;
   final String name;
   final String notes;
-  final double amount;
+  final int amount;
 
   const CSVTransaction({
     required this.date,
@@ -34,7 +34,7 @@ class CSVTransaction {
       category: row[1].toString().trim(),
       name: row[2].toString().trim(),
       notes: row.length > 3 ? row[3].toString().trim() : '',
-      amount: double.parse(rawAmount),
+      amount: int.parse(rawAmount),
     );
   }
 }
