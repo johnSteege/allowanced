@@ -14,7 +14,8 @@ class TransactionPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String jarid =
-        (ModalRoute.of(context)!.settings.arguments as TxArgs).jarid;
+        (ModalRoute.of(context)?.settings.arguments as TxArgs? ?? TxArgs('0'))
+            .jarid;
 
     List<CSVTransaction> csvt = AllowanceDataManager.getTransactions();
 
@@ -50,29 +51,31 @@ class TransactionPage extends StatelessWidget {
             children: [
               Text('Jar ${jarid}'),
               Text('${csvt.length}'),
-              // ListView.builder(
-              //   itemCount: csvt.length,
-              //   itemBuilder: (context, index) {
-              //     CSVTransaction tx = csvt[index];
-              //     return Card(
-              //       clipBehavior: Clip.hardEdge,
-              //       child: InkWell(
-              //         child: ListTile(
-              //           title: Text(tx.name),
-              //           trailing: DollarAmountText(
-              //             tx.amount,
-              //             style: TextStyle(fontSize: 16),
-              //           ),
-              //         ),
-              //         onTap: () {
-              //           ScaffoldMessenger.of(context).showSnackBar(
-              //             SnackBar(content: Text('Clicked ${tx.name}')),
-              //           );
-              //         },
-              //       ),
-              //     );
-              //   },
-              // ),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: csvt.length,
+                  itemBuilder: (context, index) {
+                    CSVTransaction tx = csvt[index];
+                    return Card(
+                      clipBehavior: Clip.hardEdge,
+                      child: InkWell(
+                        child: ListTile(
+                          title: Text(tx.name),
+                          trailing: DollarAmountText(
+                            tx.amount,
+                            style: TextStyle(fontSize: 16),
+                          ),
+                        ),
+                        onTap: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text('Clicked ${tx.name}')),
+                          );
+                        },
+                      ),
+                    );
+                  },
+                ),
+              ),
             ],
           ),
         ),
